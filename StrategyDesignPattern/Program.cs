@@ -11,8 +11,8 @@ builder.Services.AddKeyedTransient<IPaymentStrategy, SwiftPaymentStrategy>("swif
 builder.Services.AddTransient<PaymentContext>();
 
 using var app = builder.Build();
-// var payment = app.Services.GetRequiredService<PaymentContext>();
-var paymentContext = ServiceTool.GetService<PaymentContext>(builder.Services);
+var paymentContext = app.Services.GetRequiredService<PaymentContext>();
+//var paymentContext = ServiceTool.GetService<PaymentContext>(builder.Services);
 
 Start:
 while (true)
@@ -35,7 +35,8 @@ ChangePayment:
     PaymentProcess.PaymentMethod = paymentMethod;
     System.Console.WriteLine($"Payment method set to: {PaymentProcess.PaymentMethod}");
 
-    var paymentStrategy = ServiceTool.GetKeyedService<IPaymentStrategy>(builder.Services, paymentMethod!);
+    //var paymentStrategy = ServiceTool.GetKeyedService<IPaymentStrategy>(builder.Services, paymentMethod!);
+    var paymentStrategy = app.Services.GetKeyedService<IPaymentStrategy>(paymentMethod!);
 
     paymentContext!.SetPaymentStrategy(paymentStrategy!);
 

@@ -1,3 +1,5 @@
 <Solution>
+  <Project Path="DecoratorDesignPattern/DecoratorDesignPattern.csproj" Id="c2ab8905-263d-490f-9c82-56e0f9f19156" />
+  <Project Path="FactoryMethodDesignPattern/FactoryMethodDesignPattern.csproj" Id="afb3636b-3f7b-4b22-b6ff-070c826887a0" />
   <Project Path="StrategyDesignPattern/StrategyDesignPattern.csproj" />
 </Solution>
